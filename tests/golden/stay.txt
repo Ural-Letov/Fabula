@@ -1,0 +1,11 @@
+1 @station station.txt[45..59] SceneEntered
+2 @station station.txt[145..252] DialogueEmitted { id: "@radio.last_call" }
+3 @station station.txt[257..304] DialogueEmitted { id: "@invite" }
+4 @station station.txt[309..521] ChoicePresented { id: "@departure", options: ["@travel", "@stay"] }
+5 @station station.txt[445..515] ChoiceSelected { id: "@departure", option_id: "@stay" }
+6 @station station.txt[491..505] StateWritten { name: "trust", old: Int(0), new: Int(-1) }
+7 @station station.txt[526..602] ConditionEvaluated { name: "trust", lhs: Int(-1), operator: Greater, rhs: Int(0), result: false }
+8 @station station.txt[582..596] Transition { target: "@platform", reason: ConditionFalse }
+9 @platform station.txt[696..711] SceneEntered
+10 @platform station.txt[718..803] DialogueEmitted { id: "@silence" }
+11 @platform station.txt[808..811] StoryEnded
