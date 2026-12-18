@@ -1,0 +1,5 @@
+*.rs text eol=lf
+*.toml text eol=lf
+Cargo.lock text eol=lf
+examples/*.txt text eol=lf
+tests/golden/*.txt text eol=lf
