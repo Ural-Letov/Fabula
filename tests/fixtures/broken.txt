@@ -1,0 +1,4 @@
+scene @first {
+    say @line eva "This must never reach stdout."
+    goto @missing
+}

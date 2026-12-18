@@ -1,0 +1,2 @@
+scene @first { goto @second }
+scene @second { goto @first }
