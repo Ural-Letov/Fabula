@@ -6,7 +6,7 @@ Bootstrap v0.1 · Fabula (working name)
 Carry the context of the long ChatGPT planning discussion into the local project. No executable implementation is being delivered. The folder should become the source of truth; chat is useful for discussions, not for guarantees of persistent context.
 
 ### Current instructions after architectural review
-The initial read-only review is complete. [ADR-0001](../architecture/decisions/0001-milestone-a-rust.md) accepts Rust for Milestone A only, with mandatory reassessment after the working prototype. Follow [the checkpoint plan](../production/milestone-a.md#план-работ) and [experimental grammar](../language/milestone-a.md). Stop and report after (a) the documentation commit and (b) environment verification. Show installation commands before executing them. Keep one commit per step in (c). Never update golden files without explicit owner permission, a dedicated command and a separate commit.
+The [Milestone A prototype](../production/milestone-a-results.md) runs locally. Read the [checkpoint plan](../production/milestone-a.md#план-работ) and [experimental grammar](../language/milestone-a.md). [ADR-0001](../architecture/decisions/0001-milestone-a-rust.md) accepts Rust for A only. Review the evidence with the founder before extending that decision. Keep one commit per authorized step. Never update golden files without explicit owner permission, a dedicated command and a separate commit.
 
 ### Original first prompt (historical context)
 ```text

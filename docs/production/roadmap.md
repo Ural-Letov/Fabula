@@ -15,8 +15,8 @@ Status: **Proposed**, milestone-based, no guaranteed dates. Solo founder with AI
 
 Core principles and requirement IDs in requirements.md apply at all phases. Modding and collaboration are key product commitments even though full delivery is after slice; data IDs, package boundaries, storage and sync policies must be considered early enough to avoid rewrites.
 
-## Current sequence for Milestone A
-Follow the [checkpoint plan](milestone-a.md#план-работ). Stop and report after the documentation commit and again after environment verification. Show installation commands before running them. During implementation, commit each step separately. Reassess Rust after the first working prototype under [ADR-0001](../architecture/decisions/0001-milestone-a-rust.md). Later phases require separate approval.
+## Current status of Milestone A
+The headless prototype runs locally. The [checkpoint plan](milestone-a.md#план-работ) and [test results](milestone-a-results.md) document the implementation. The founder owns the decision on continued use of Rust after [ADR-0001](../architecture/decisions/0001-milestone-a-rust.md). Later phases require separate approval.
 
 ## Working method
 Use small issues with objective acceptance criteria and explicit non-goals. Keep docs/ADRs in Git with source. Review each milestone; avoid building a sprawling infrastructure or choosing a library based only on hype. No speculative estimate should be treated as a deadline.

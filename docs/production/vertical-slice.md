@@ -5,7 +5,7 @@ Revision 2026-12-19. Goal: prove the distinctive workflow, not ship a competitor
 ## Milestone A — first executable prototype (headless)
 The [agreed Milestone A scope and acceptance tests](milestone-a.md) cover one short story with two endings, strict validation, bounded execution, cross-process determinism and separate golden tests. The CLI consumes only the library's public API. Player Output, Execution Trace and Diagnostics remain separate.
 
-See the [experimental DSL](../language/milestone-a.md), [accepted ADR-0001](../architecture/decisions/0001-milestone-a-rust.md) and [environment plan](environment-milestone-a.md). Reassess Rust after the working prototype. Milestones B and C remain separate proposals.
+See the [experimental DSL](../language/milestone-a.md), [accepted ADR-0001](../architecture/decisions/0001-milestone-a-rust.md), [environment plan](environment-milestone-a.md) and [prototype results and Rust review](milestone-a-results.md). Milestones B and C remain separate proposals.
 
 ## Milestone B — minimal SDK/presentation foundation
 - Register at least one external command and a managed state value through public API.

@@ -4,20 +4,54 @@
 
 *Stories without boundaries.*
 
-Рабочий документ проекта • Bootstrap v0.1 • 19.12.2026 • Pre-production
+Milestone A · Headless-прототип · 19.12.2026
 
 Fabula — самостоятельная модульная среда разработки визуальных новелл и повествовательных игр, ориентированная на код, расширяемость, наблюдаемость исполнения и удобство работы с большими историями.
 
-В первом коммите собрана проектная документация. Fabula — рабочее название, юридическая и поисковая доступность не подтверждены. [ADR-0001](docs/architecture/decisions/0001-milestone-a-rust.md) принят. Rust используется как рабочий язык Milestone A с обязательным пересмотром после получения работающего прототипа.
+В Milestone A работают библиотека и терминальный клиент. В [«Последнем поезде»](examples/station.txt) один выбор меняет переменные, а условие определяет финал. Rust принят для этого прототипа. [Результаты и пересмотр ADR-0001](docs/production/milestone-a-results.md) относятся только к A. Название Fabula рабочее.
 
-## Начало работы
-Прочитать [AGENTS.md](AGENTS.md), [передачу контекста](docs/context/codex-handoff.md) и [границы Milestone A](docs/production/milestone-a.md). [Грамматика DSL](docs/language/milestone-a.md) остаётся экспериментальной. Неоднозначности и рабочие допущения фиксируются в [открытых вопросах](docs/architecture/open-questions.md).
+## Запуск истории
 
-| Контрольная точка | Результат | Когда остановиться |
-|---|---|---|
-| (a) Документы | Уточнённые требования, принятый ADR и первый локальный коммит | Остановиться и отчитаться до установки инструментов |
-| (b) [Окружение](docs/production/environment-milestone-a.md) | Показать команды установки до запуска, затем проверить инструменты и компоновку | Остановиться и отчитаться до создания пакета Fabula |
-| (c) [Реализация](docs/production/milestone-a.md#план-работ) | Один Cargo-пакет, одна история, отдельный коммит на каждый шаг | Пересмотреть Rust после работающего прототипа. Выход за рамки A требует решения основателя |
+Проверено на Windows x64 с MSVC и Windows SDK. [План настройки](docs/production/environment-milestone-a.md) описывает подготовку системы. В [rust-toolchain.toml](rust-toolchain.toml) закреплён Rust 1.100.1 с rustfmt и Clippy. В пакете нет сторонних зависимостей. При первом запуске rustup может понадобиться сеть для загрузки инструментов.
+
+В PowerShell из корня проекта выполнить
+
+```powershell
+cargo run --locked -- examples/station.txt
+```
+
+Ввести номер и нажать Enter. Вариант `1` ведёт в поезд, `2` оставляет героя на перроне. Для повторного прохождения запустить команду заново. Можно передать номер через stdin.
+
+```powershell
+"1" | cargo run --locked -- examples/station.txt
+"2" | cargo run --locked -- examples/station.txt
+```
+
+Свой сценарий можно передать вместо `examples/station.txt`. [Экспериментальная грамматика](docs/language/milestone-a.md) описывает один файл UTF-8. Ошибки сценария выводятся в stderr до первой реплики. Параметр `--limit N` после пути ограничивает число инструкций за вызов `advance` (по умолчанию 10 000). Например, `cargo run --locked -- tests/fixtures/cycle.txt --limit 3` должен завершиться с ошибкой в `@second`.
+
+## Сборка и проверки
+
+```powershell
+cargo build --locked
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+```
+
+Проверки можно запускать по группам. Последняя команда печатает текущие трассы в режиме просмотра, без записи файлов.
+
+```powershell
+cargo test --locked --test syntax --test validation --test runtime --test cli
+cargo test --locked --test determinism
+cargo test --locked --test golden
+cargo run --locked --example create_goldens
+```
+
+Golden-тесты читают `tests/golden/travel.txt` и `tests/golden/stay.txt`. Отсутствие или несовпадение эталона приводит к ошибке. Любое обновление требует явного разрешения основателя, отдельной команды, просмотра разницы и отдельного коммита. Команда первичной записи с `--create` отказывается работать при существующем каталоге.
+
+## Разработка
+
+Начать с [AGENTS.md](AGENTS.md), [передачи контекста](docs/context/codex-handoff.md), [плана и приёмки Milestone A](docs/production/milestone-a.md) и [рабочих допущений](docs/architecture/open-questions.md). Публичные для CLI операции показаны в [src/main.rs](src/main.rs), тест без терминала — в [tests/runtime.rs](tests/runtime.rs). Выход за рамки A требует отдельного решения основателя.
 
 ## Карта документов
 
