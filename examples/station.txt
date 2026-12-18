@@ -1,0 +1,32 @@
+var trust: int = 0
+var aboard: bool = false
+
+scene @station {
+    // Имена реплик не зависят от имени сцены.
+    say @radio.last_call narrator "Поезд \"Север\" отправляется через минуту."
+    say @invite eva "Поедешь со мной?"
+    choice @departure {
+        option @travel "Поехать" {
+            set trust = 1
+            set aboard = true
+        }
+        option @stay "Остаться" {
+            set trust = -1
+        }
+    }
+    if trust > 0 {
+        goto @train
+    } else {
+        goto @platform
+    }
+}
+
+scene @train {
+    say @window eva "Смотри, уже видно море."
+    end
+}
+
+scene @platform {
+    say @silence narrator "На пустом перроне зашуршал дождь."
+    end
+}
